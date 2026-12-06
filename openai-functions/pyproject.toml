@@ -1,0 +1,17 @@
+[project]
+name = "multimail-openai-functions-example"
+version = "0.1.0"
+description = "OpenAI function calling email agent using MultiMail"
+readme = "README.md"
+# Post-quantum TLS: the Python interpreter must be linked against OpenSSL >= 3.5.0,
+# which offers the hybrid X25519MLKEM768 key exchange by default in TLS 1.3.
+# Packaging metadata cannot pin the OpenSSL build; verify it with
+# `python3 ../scripts/check_pqc_tls.py`.
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0.0",
+    "multimail>=0.1.0",
+]
+
+[tool.uv]
+package = false
