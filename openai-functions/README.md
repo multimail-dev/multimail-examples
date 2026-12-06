@@ -18,7 +18,8 @@ This example sits alongside MultiMail's 38 MCP tools and uses the same delivery 
 1. Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+uv sync                          # uses pyproject.toml
+# or: pip install -r requirements.txt
 ```
 
 2. Set environment variables:
@@ -35,6 +36,20 @@ export MULTIMAIL_API_KEY="mm_live_..."
 ```bash
 python openai_email_agent.py
 ```
+
+## Post-quantum TLS requirement
+
+Run this example on a Python linked against **OpenSSL 3.5.0 or later**. OpenSSL 3.5 enables the hybrid post-quantum key exchange `X25519MLKEM768` by default in TLS 1.3, so connections to the MultiMail and OpenAI APIs get post-quantum key exchange with no code changes. Older OpenSSL builds and LibreSSL fall back to classical key exchange.
+
+Check your interpreter from the repository root:
+
+```bash
+python3 -c "import ssl; print(ssl.OPENSSL_VERSION)"
+python3 scripts/check_pqc_tls.py            # version check, no network
+python3 scripts/check_pqc_tls.py --probe    # adds TLS 1.3 handshakes to api.multimail.dev and api.openai.com
+```
+
+The script uses only the standard library `ssl` module and exits non-zero when OpenSSL is older than 3.5. The probe completes a handshake and sends no request. Python does not report the negotiated key-exchange group, so the OpenSSL version check is what confirms `X25519MLKEM768` is offered. Run the tests with `python3 -m unittest discover -s tests`.
 
 ## How it works
 
